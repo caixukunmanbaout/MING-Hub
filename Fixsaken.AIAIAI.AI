@@ -1,0 +1,521 @@
+local RunScriptFirst = false
+
+local Translations = {
+    ["Player Info"] = "玩家信息",
+    ["ESP"] = "透视",
+    ["Generator"] = "发电机",
+    ["Player"] = "玩家",
+    ["Aimbot"] = "自瞄",
+    ["Block"] = "格挡",
+    ["Action"] = "动作",
+    ["Misc"] = "杂项",
+    ["UI Settings"] = "UI设置",
+    ["Settings"] = "设置",
+    ["Info"] = "信息",
+    ["Welcome to Fixsaken"] = "欢迎使用Fixsaken",
+    ["Developer"] = "开发者",
+    ["Owner And Developer"] = "所有者与开发者",
+    ["Contributor"] = "贡献者",
+    ["Tester"] = "测试人员",
+    ["Executor"] = "执行器",
+    ["Username"] = "用户名",
+    ["User ID"] = "用户ID",
+    ["Display Name"] = "显示名",
+    ["Account Age"] = "账号年龄",
+    ["days"] = "天",
+    ["Killer"] = "杀手",
+    ["Killer ESP"] = "杀手透视",
+    ["Show Killer Name"] = "显示杀手名字",
+    ["Show Killer Health"] = "显示杀手血量",
+    ["Show Killer Skin"] = "显示杀手皮肤",
+    ["Fill Transparency"] = "填充透明度",
+    ["Outline Transparency"] = "边框透明度",
+    ["Killer Color"] = "杀手颜色",
+    ["Survivor"] = "幸存者",
+    ["Survivor ESP"] = "幸存者透视",
+    ["Show Survivor Name"] = "显示幸存者名字",
+    ["Show Survivor Health"] = "显示幸存者血量",
+    ["Show Survivor Skin"] = "显示幸存者皮肤",
+    ["Survivor Color"] = "幸存者颜色",
+    ["Items"] = "物品",
+    ["Generator ESP"] = "发电机透视",
+    ["Item ESP"] = "物品透视",
+    ["Pizza ESP"] = "披萨透视",
+    ["Tripwire ESP"] = "绊线透视",
+    ["Mine ESP"] = "地雷透视",
+    ["Respawn ESP"] = "重生点透视",
+    ["Graffiti ESP"] = "涂鸦透视",
+    ["Special"] = "特殊",
+    ["Pizza Delivery ESP"] = "披萨外卖透视",
+    ["Zombie ESP"] = "僵尸透视",
+    ["Tracers"] = "射线",
+    ["Generator Tracers"] = "发电机射线",
+    ["Item Tracers"] = "物品射线",
+    ["Pizza Tracers"] = "披萨射线",
+    ["Pizza Delivery Tracers"] = "披萨外卖射线",
+    ["Zombie Tracers"] = "僵尸射线",
+    ["Tripwire Tracers"] = "绊线射线",
+    ["Mine Tracers"] = "地雷射线",
+    ["Respawn Tracers"] = "重生点射线",
+    ["Names"] = "名称",
+    ["Show Generator Name"] = "显示发电机名称",
+    ["Show Item Name"] = "显示物品名称",
+    ["Show Pizza Name"] = "显示披萨名称",
+    ["Show Delivery Name"] = "显示外卖名称",
+    ["Show Zombie Name"] = "显示僵尸名称",
+    ["Show Tripwire Name"] = "显示绊线名称",
+    ["Show Mine Name"] = "显示地雷名称",
+    ["Show Respawn Name"] = "显示重生点名称",
+    ["Show Graffiti Name"] = "显示涂鸦名称",
+    ["Speed"] = "速度",
+    ["Enable Speed"] = "启用速度",
+    ["Flight"] = "飞行",
+    ["Enable Flight"] = "开启飞行",
+    ["Flight Speed"] = "飞行速度",
+    ["Max Stamina"] = "最大体力",
+    ["Sprint Speed"] = "冲刺速度",
+    ["Stamina Gain Speed"] = "体力恢复速度",
+    ["Stamina Loss Speed"] = "体力消耗速度",
+    ["Extra"] = "额外",
+    ["Delete Fake Noli"] = "删除假Noli",
+    ["c00lkidd Dash Turn"] = "c00lkidd冲刺转身",
+    ["Auto Break Free"] = "自动挣脱",
+    ["Auto Pull Rope"] = "自动拉绳",
+    ["Camera"] = "相机",
+    ["Free Zoom"] = "自由缩放",
+    ["Camera Noclip"] = "相机穿墙",
+    ["Field of View"] = "视野",
+    ["Enable FOV"] = "开启视野扩展",
+    ["Lighting"] = "光照",
+    ["Brightness"] = "亮度",
+    ["No Shadows"] = "无阴影",
+    ["No Fog"] = "无雾",
+    ["Enable Lighting"] = "开启光照",
+    ["Stamina"] = "体力",
+    ["Infinite Stamina"] = "无限体力",
+    ["Modify Max Stamina"] = "修改最大体力",
+    ["Modify Stamina Gain"] = "修改体力恢复",
+    ["Modify Stamina Loss"] = "修改体力消耗",
+    ["Modify Sprint Speed"] = "修改冲刺速度",
+    ["Auto Solve"] = "自动解谜",
+    ["Auto Solve Speed"] = "自动解谜速度",
+    ["General Aim"] = "常规自瞄",
+    ["Aim Distance"] = "自瞄距离",
+    ["Camera Smoothness"] = "相机平滑度",
+    ["Lock Duration"] = "锁定持续时间",
+    ["Silent Aim (Killer)"] = "无声自瞄 (杀手)",
+    ["Sound Trigger Aim"] = "声音触发自瞄",
+    ["Killer Aim"] = "杀手自瞄",
+    ["1x4 Aim"] = "1x4自瞄",
+    ["C00kidd Aim (Camera)"] = "C00kidd自瞄 (相机)",
+    ["John Doe Aim (Camera)"] = "John Doe自瞄 (相机)",
+    ["Nosferatu Aim (Camera)"] = "Nosferatu自瞄 (相机)",
+    ["Noil Star Bomb Aim"] = "Noil星形炸弹自瞄",
+    ["Noil Void Rush Aim"] = "Noil虚空冲刺自瞄",
+    ["Survivor Aim"] = "幸存者自瞄",
+    ["Jane Doe Aim"] = "Jane Doe自瞄",
+    ["Jane Doe Axe Aim"] = "Jane Doe斧头自瞄",
+    ["Chance Aim"] = "Chance自瞄",
+    ["Dusekkar Aim (Camera)"] = "Dusekkar自瞄 (相机)",
+    ["Punch Aim"] = "拳头自瞄",
+    ["Auto Block"] = "自动格挡",
+    ["Enable AutoBlock"] = "开启自动格挡",
+    ["Detection Mode"] = "检测模式",
+    ["Attribute"] = "属性",
+    ["Hitbox Transparency"] = "判定框透明度",
+    ["Hitbox Color"] = "判定框颜色",
+    ["Hitbox Settings"] = "判定框设置",
+    ["Hitbox Size"] = "判定框尺寸",
+    ["Offset (Z)"] = "偏移 (Z)",
+    ["Hitbox Duration"] = "判定框持续时间",
+    ["Block Delay"] = "格挡延迟",
+    ["Config"] = "配置",
+    ["Menu"] = "菜单",
+    ["Open Keybind Menu"] = "开启快捷键菜单",
+    ["Custom Cursor"] = "自定义鼠标指针",
+    ["Notification Side"] = "通知侧边栏",
+    ["Right"] = "右侧",
+    ["DPI Scale"] = "DPI缩放",
+    ["100%"] = "100%",
+    ["Menu bind"] = "菜单绑定",
+    ["RightShift"] = "右Shift",
+    ["Unload"] = "卸载",
+    ["Themes"] = "主题",
+    ["Background color"] = "背景颜色",
+    ["Main color"] = "主色调",
+    ["Configuration"] = "配置管理",
+    ["Config name"] = "配置名称",
+    ["Create config"] = "创建配置",
+    ["Config list"] = "配置列表",
+    ["Load config"] = "加载配置",
+    ["Overwrite config"] = "覆盖配置",
+    ["Delete config"] = "删除配置",
+    ["Refresh list"] = "刷新列表",
+    ["Set as autoload"] = "设为自动加载",
+    ["Reset autoload"] = "重置自动加载",
+    ["Current autoload config: none"] = "当前自动加载配置: 无",
+    ["Impersonate"] = "伪装",
+    ["Player Username"] = "玩家用户名",
+    ["Impersonate Player"] = "伪装玩家",
+    ["Front Flip"] = "前翻",
+    ["Show Flip Button"] = "显示翻转按钮",
+    ["Jump Height"] = "跳跃高度",
+    ["Jump Distance"] = "跳跃距离",
+    ["Chat"] = "聊天",
+    ["Show Chat"] = "显示聊天",
+    ["Anti Hidden Stats"] = "反隐藏战绩",
+    ["Killer Walls"] = "杀手墙壁",
+    ["Disable Killer Walls"] = "禁用杀手墙壁",
+    ["Timer Position"] = "计时器位置",
+    ["Timer X Position"] = "计时器X位置",
+    ["Emotes"] = "表情",
+    ["Select Emote"] = "选择表情",
+    ["lobserving"] = "观察中",
+    ["Play Emote"] = "播放表情",
+    ["Stop Emote"] = "停止表情",
+    ["Player Animation"] = "玩家动画",
+    ["Select Animation"] = "选择动画",
+    ["SWAT Officer"] = "特警",
+    ["Apply Animation"] = "应用动画",
+    ["Stop Animation"] = "停止动画",
+    ["Refresh List"] = "刷新列表",
+    ["Stab"] = "刺",
+    ["Auto Backstab"] = "自动背刺",
+    ["Backstab Mode"] = "背刺模式",
+    ["Blatant"] = "普通",
+    ["Teleport"] = "传送",
+    ["Backstab Distance"] = "背刺距离",
+    ["Backstab Offset"] = "背刺后侧偏移",
+    ["Forward Offset"] = "背刺前后偏移",
+    ["Show Backstab Range"] = "显示背刺距离",
+    ["Range Color"] = "距离颜色",
+    ["Range Transparency"] = "距离透明度",
+    ["Warning"] = "警告",
+    ["Main"] = "主要",
+    ["Auto Trick"] = "自动技巧",
+    ["Enable SK8 Control"] = "滑板控制",
+    ["Fast Spray"] = "快速喷漆",
+    ["Enable Fast Spray"] = "启用快速喷漆",
+    ["Spray Speed"] = "喷漆速度",
+    ["Enable Backstab"] = "启用自动背刺",
+
+    -- ================= 以下为截图中新增词条 =================
+    -- ESP 列表（截图 1 / 2）
+    ["Mission Folders ESP"] = "任务文件夹透视",
+    ["Ground Bulb ESP"] = "地面灯泡透视",
+    ["Vine ESP"] = "藤蔓透视",
+    ["Fruit ESP"] = "水果透视",
+    ["GearsTest ESP"] = "齿轮测试透视",
+    ["Spray Bottle ESP"] = "喷雾瓶透视",
+    ["Tripmine ESP"] = "地雷透视",
+
+    -- 名称开关 / 通用开关（截图 4 / 5）
+    ["Enable ESP"] = "启用透视",
+    ["Enable Outline"] = "启用边框",
+    ["Enable Name Tags"] = "启用名称标签",
+    ["Show Name"] = "显示名字",
+    ["Show Health"] = "显示血量",
+    ["Show Skin"] = "显示皮肤",
+    ["Killer Fill Transparency"] = "杀手填充透明度",
+    ["Killer Outline Transparency"] = "杀手边框透明度",
+    ["Survivor Fill Transparency"] = "幸存者填充透明度",
+    ["Survivor Outline Transparency"] = "幸存者边框透明度",
+    ["Name Tags"] = "名称标签",
+
+    -- 颜色列表里的短词（截图 3 / 5 右栏）
+    ["Tripmine"] = "地雷",
+    ["Respawn"] = "重生点",
+    ["Graffiti"] = "涂鸦",
+    ["Folders"] = "文件夹",
+    ["Folder"] = "文件夹",
+    ["Ground Bulb"] = "地面灯泡",
+    ["Vine"] = "藤蔓",
+    ["Fruit"] = "水果",
+    ["GearsTest"] = "齿轮测试",
+    ["Spray Bottle"] = "喷雾瓶",
+
+    -- 顶栏 / 通用
+    ["Select ESP"] = "选择透视",
+    ["Colors"] = "颜色",
+    ["Search"] = "搜索",
+    ["Version"] = "版本",
+    ["Outdated"] = "已过时",
+
+    -- ================= 第二批截图新增词条 =================
+    -- 自瞄 / 追踪（截图 1）
+    ["Track Distance"] = "追踪距离",
+    ["Aim Mode"] = "自瞄模式",
+    ["Punch Track"] = "出拳追踪",
+    ["Auto Punch"] = "自动出拳",
+    ["Survivor Block"] = "幸存者格挡",
+
+    -- 判定框面板（截图 2）
+    ["Hitbox"] = "判定框",
+    ["Offset Z"] = "偏移Z",
+    ["Spawn Duration"] = "判定框持续时间",
+    ["Transparency"] = "透明度",
+
+    -- 其他 / 设备与表情面板（截图 3）
+    ["Expand"] = "展开",
+    ["Show Hidden Stats"] = "显示隐藏战绩",
+    ["Visibility"] = "可见性",
+    ["Device"] = "设备",
+    ["Choose Device"] = "选择设备",
+    ["Console"] = "控制台",
+    ["Apply Changes"] = "应用更改",
+
+    -- ================= 第三批截图新增词条 =================
+    -- 体力面板（截图 1）
+    ["Stamina Gain"] = "体力恢复",
+    ["Stamina Loss"] = "体力消耗",
+
+    -- 开关页签 / 亮度（截图 2）
+    ["Toggle"] = "开关",
+    ["Enable Fullbright"] = "启用全亮",
+
+    -- 背刺面板（截图 3）
+    ["Backstab"] = "背刺",
+    ["Dashstab"] = "冲刺背刺",
+    ["Enable Dashstab"] = "启用冲刺背刺",
+    ["Behind Distance"] = "身后距离",
+    ["Trigger Delay"] = "触发延迟",
+    ["Max Distance"] = "最大距离",
+    ["Move Speed"] = "移动速度",
+
+    -- 可见性 / 聊天（截图 4）
+    ["Show Chat Box"] = "显示聊天框",
+    ["Invisible"] = "隐身",
+
+    -- 杀手 AI 提示（截图 5）
+    ["Killer AI"] = "杀手AI",
+    ["Show Route"] = "显示路线",
+    ["This feature is still in testing, please use with caution!"] = "此功能仍在测试中，请谨慎使用！",
+
+    -- ================= 第四批截图新增词条 =================
+    -- 硬币 / 一击（截图 1）
+    ["Coin"] = "硬币",
+    ["Auto Flip Coin"] = "自动翻硬币",
+    ["Auto Stop"] = "自动停止",
+    ["Interval"] = "间隔",
+    ["Auto Stop Level"] = "自动停止等级",
+    ["One Shot"] = "一击",
+    ["Enable Aimbot"] = "启用自瞄",
+    ["Distance"] = "距离",
+    ["Smoothness"] = "平滑度",
+    ["Trajectory Visualization"] = "轨迹可视化",
+    ["Enable Trajectory"] = "启用轨迹",
+    ["Color"] = "颜色",
+
+    -- 角色专属技能（截图 3）
+    ["Infinite Crystal Hold"] = "无限水晶持有",
+    ["Instant Max Charge Crystal"] = "瞬间满蓄力水晶",
+    ["Sk8 Everywhere"] = "滑板随处可用",
+
+    -- 保护自瞄（截图 4）
+    ["Enable Protect Aim"] = "启用保护自瞄",
+
+    -- 侧边栏 / Elliot / 激光（截图 5）
+    ["Assist"] = "助攻",
+    ["Ability"] = "技能",
+    ["Enable Elliot"] = "启用Elliot",
+    ["Elliot Target Mode"] = "Elliot目标模式",
+    ["Low HP"] = "低血量",
+    ["Elliot Smoothness"] = "Elliot平滑度",
+    ["Laser"] = "激光",
+    ["Protect"] = "保护",
+    ["Enable Laser Aim"] = "启用激光自瞄",
+    ["Prediction"] = "预判",
+    ["Aim Height Offset"] = "自瞄高度偏移",
+    ["Killer ESP"] = "杀手ESP",
+    ["Item ESP"] = "物品ESP",
+    ["Survivor ESP"] = "幸存者ESP",
+    ["Pizza"] = "披萨",
+    ["Pizza Delivery"] = "披萨外卖",
+    ["Zombie"] = "僵尸",
+    ["Tripwire"] = "绊线",
+    ["Main"] = "主要",
+    ["Generator"] = "发电机",
+    ["Auto Generator"] = "自动修发电机",
+        ["Speed Settings"] = "速度设置",
+["Start Delay"] = "启动速度",
+["Infinite Stammina"] = "无限体力",
+["Modify"] = "修改",
+    ["Max Stamina"] = "最大体力",
+    ["Srttings"] = "设置",
+    ["Camera"] = "视野",
+    ["Free Zoom"] = "自由缩放",
+    ["Block"] = "防御",
+    ["Block Delay"] = "防御延迟",
+    ["Enable"] = "启动",
+    ["Jane Doe"] = "简·多",
+    ["SK8 Control"] = "SK8控制",
+    
+}
+
+-- 只做整串精确匹配、不参与子串替换的键（避免误伤单词内部字母）
+local ExactOnly = {
+    ["AI"] = "自瞄",
+    ["Size"] = "尺寸",
+    ["Character"] = "角色",
+}
+
+-- 这些前缀代表游戏内命令 / 资源 ID（表情、动画、喷漆资源等），
+-- 翻译后脚本会找不到对应资源，必须原样保留。
+local SKIP_PREFIX = { "!", "#", "http", "rbxasset" }
+
+-- ============================ 翻译引擎 ============================
+
+local ESCAPE = "[%^%$%(%)%%%.%[%]%*%+%-%?]"
+
+-- 把 Lua 魔法字符转义成字面量
+local function escapePattern(s)
+    return (s:gsub(ESCAPE, "%%%1"))
+end
+
+-- 按长度降序排列，保证 "Killer ESP" 先于 "Killer" 命中
+local Keys = {}
+do
+    for k in pairs(Translations) do
+        Keys[#Keys + 1] = k
+    end
+    table.sort(Keys, function(a, b)
+        if #a ~= #b then return #a > #b end
+        return a < b
+    end)
+end
+
+local function shouldSkip(core)
+    for _, p in ipairs(SKIP_PREFIX) do
+        if core:sub(1, #p):lower() == p then return true end
+    end
+    return false
+end
+
+local function translateText(text)
+    if type(text) ~= "string" or text == "" then return text end
+
+    -- 保留前后空白（很多 UI 用空格做对齐）
+    local lead = text:match("^(%s*)")
+    local trail = text:match("(%s*)$")
+    local core = text:sub(#lead + 1, #text - #trail)
+    if core == "" then return text end
+
+    -- 表情 / 动画 / 资源指令，原样保留
+    if shouldSkip(core) then return text end
+
+    -- 精确匹配优先
+    if Translations[core] then return lead .. Translations[core] .. trail end
+    if ExactOnly[core] then return lead .. ExactOnly[core] .. trail end
+
+    -- 纯数字 / 符号（如 "0.7/1"、"-1.4/0"）直接跳过
+    if not core:find("%a") then return text end
+
+    local result = core
+    for _, en in ipairs(Keys) do
+        if result:find(en, 1, true) then
+            local cn = Translations[en]
+            result = result:gsub(escapePattern(en), function() return cn end)
+        end
+    end
+    return lead .. result .. trail
+end
+
+-- ============================ UI 遍历 ============================
+
+local function isTextObject(obj)
+    local ok, res = pcall(function()
+        return obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")
+    end)
+    return ok and res
+end
+
+local function translateInstance(obj)
+    if not isTextObject(obj) then return end
+
+    local ok, current = pcall(function() return obj.Text end)
+    if ok and type(current) == "string" and current ~= "" then
+        local translated = translateText(current)
+        if translated ~= current then
+            pcall(function() obj.Text = translated end)
+        end
+    end
+
+    -- 搜索框的灰色占位文字
+    if obj:IsA("TextBox") then
+        local okp, ph = pcall(function() return obj.PlaceholderText end)
+        if okp and type(ph) == "string" and ph ~= "" then
+            local translated = translateText(ph)
+            if translated ~= ph then
+                pcall(function() obj.PlaceholderText = translated end)
+            end
+        end
+    end
+end
+
+local hooked = setmetatable({}, { __mode = "k" })
+local hookedRoots = setmetatable({}, { __mode = "k" })
+
+local function hookTextObject(obj)
+    translateInstance(obj)
+    if hooked[obj] then return end
+    hooked[obj] = true
+    pcall(function()
+        obj:GetPropertyChangedSignal("Text"):Connect(function()
+            translateInstance(obj)
+        end)
+        if obj:IsA("TextBox") then
+            obj:GetPropertyChangedSignal("PlaceholderText"):Connect(function()
+                translateInstance(obj)
+            end)
+        end
+    end)
+end
+
+local function hookTree(root)
+    if hookedRoots[root] then return end
+    hookedRoots[root] = true
+
+    for _, d in ipairs(root:GetDescendants()) do
+        if isTextObject(d) then hookTextObject(d) end
+    end
+
+    root.DescendantAdded:Connect(function(d)
+        if isTextObject(d) then
+            hookTextObject(d)
+        elseif d:IsA("GuiObject") then
+            -- 新加的整块界面，延迟一帧扫描其子文本
+            task.defer(function()
+                for _, c in ipairs(d:GetDescendants()) do
+                    if isTextObject(c) then hookTextObject(c) end
+                end
+                translateInstance(d)
+            end)
+        end
+    end)
+end
+
+local function startTranslation()
+    pcall(function()
+        hookTree(game:GetService("CoreGui"))
+    end)
+end
+
+-- ============================ 加载脚本 ============================
+
+local function loadScript()
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FixFox550/FixFox/refs/heads/main/FixHubAlpha"))()
+    end)
+
+    if not success then
+        warn("Load error:", err)
+    end
+end
+
+if RunScriptFirst then
+    loadScript()
+    startTranslation()
+else
+    startTranslation()
+    loadScript()
+end
